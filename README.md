@@ -32,6 +32,7 @@ final-project/
 │   ├── raw/              # cached API answers and TSV files (created by the notebook)
 │   └── chess.db          # SQLite database (created by the notebook)
 ├── models/               # saved prediction models (created by the notebook)
+├── presentation/         # slides for the defence (rating_ladder.pptx) and the fonts they use
 └── reports/
     ├── schema.png        # database schema
     ├── draw_schema.py    # script that draws schema.png
@@ -62,6 +63,19 @@ streamlit run app.py
 The API allows only one request at a time, so this takes **about 1 hour**.
 Every answer is saved in `data/raw/`, so all later runs read from disk and take only a few minutes.
 If `data/raw/` is copied from another computer, the notebook does not download anything.
+
+**Quick start from the archives** (no download, no waiting): if you have the archives
+`raw.rar`, `chess.rar` and `models.rar`, unpack them so that you get `data/raw/`, `data/chess.db`
+and `models/outcome_model.joblib`:
+
+| Archive | Unpack into | You get |
+|---|---|---|
+| `raw.rar` | `data/` | `data/raw/` (API answers and opening TSV files) |
+| `chess.rar` | `data/` | `data/chess.db` |
+| `models.rar` | the project folder | `models/outcome_model.joblib` |
+
+With `data/chess.db` and `models/` in place, step 3 (`streamlit run app.py`) works right away.
+With `data/raw/` in place, step 2 runs in about 10 minutes.
 
 ## Database
 

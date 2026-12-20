@@ -23,7 +23,7 @@ Bullet, blitz and rapid are analysed separately, because a rating means a differ
 at 10 000 names (almost only beginners). So we used **snowball sampling**: start from a few seed players
 (country lists and titled-player lists), download their games, and take opponents from the least-filled
 rating group as the next candidates. Result: **600 players, exactly 100 in each of 6 rating groups**
-(Beginner < 800, Novice, Intermediate, Advanced, Expert, Master ≥ 2400). About 1 800 API calls; every answer
+(Beginner < 800, Novice, Intermediate, Advanced, Expert, Master ≥ 2400). About 1 850 API calls; every answer
 is cached in `data/raw/`.
 
 **Joining the two sources.** Each game gets the longest opening line from the TSV that its moves start with.
@@ -60,13 +60,14 @@ players and one opening; a selected player has many games. Schema: `reports/sche
 - Seven SQL queries in the notebook answer concrete questions (results by group, how games end, game length,
   top-3 openings per group with a window function, how often the higher-rated player wins, ...).
 
-## 5. Exploration (main findings, blitz)
+## 5. Exploration (main findings)
 
-- Draws double from beginners (4.2 %) to masters (8.2 %).
-- Checkmate ends 37 % of beginner games but only 17 % of master games; resignation grows from 28 % to 53 %;
+- In blitz, draws double from beginners (4.2 %) to masters (8.2 %).
+- In blitz, checkmate ends 37 % of beginner games but only 17 % of master games; resignation grows from 28 % to 53 %;
   abandoned games fall from 11 % to 2 %.
-- Games get longer: about 29 moves (beginners) to about 38 (experts).
-- The Sicilian Defense grows from 3.7 % to 18.4 % of games; rare replies to 1.e4 fall from 9.4 % to 0.3 %.
+- Blitz games get longer: about 29 moves (beginners) to about 38 (experts).
+- Among games between players of similar rating (difference ≤ 100), the Sicilian Defense grows from 3.7 % to 18.4 %
+  of games; rare replies to 1.e4 ("King's Pawn Game") fall from 9.4 % to 0.3 %.
 - Opening *results* differ much less than opening *popularity*: most differences from the group average are
   within ±3 percentage points.
 - In 65 % of games the rating difference is 25 points or less; there the higher-rated player wins only 49 %.
@@ -123,7 +124,8 @@ How a player *finishes* games is linked to the level; the first move is a person
 ## 8. Application
 
 `streamlit run app.py` — four tabs: **Ladder overview** (charts by group and time class), **Predict a game**
-(win / draw / loss chances next to the baseline), **Player style** (cluster of any selected player),
+(win / draw / loss chances next to the baseline), **Player style** (style cluster of a selected player in each
+time class),
 **Opening explorer** (opening results vs group average for white or black). The dashboard only reads the
 database and the saved models.
 
@@ -141,3 +143,4 @@ database and the saved models.
 - Naming openings by ECO code ("Amar Opening" looked like the most popular beginner opening) — fixed by matching moves.
 - One model object reused in two experiments — fixed with `clone()`.
 - Fractional time controls (`60+0.1`) and games outside the study period — fixed in cleaning.
+- Opening names printed on top of each other in the dashboard chart — found on a screenshot, fixed in `app.py`.

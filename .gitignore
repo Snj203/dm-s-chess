@@ -9,3 +9,6 @@ data/raw/
 # Large generated files (the notebook creates them)
 data/chess.db
 models/
+
+# Archives for sharing the data and models (raw.rar is 430 MB, GitHub allows at most 100 MB per file)
+*.rar

@@ -11,6 +11,7 @@ and at least 3 cases where the AI was wrong.
 | 2 | 2026-12-19 | Plan the chess project | PLAN.md | We changed "players from one country" to grouping by rating level; we asked for more players (600 instead of 300); we asked for one notebook instead of many scripts. |
 | 3 | 2026-12-19 | Write the data collection code | Snowball sampling through opponents | The first plan (random names from country lists) did not work, see case A below. |
 | 4 | 2026-12-19 | Write cleaning, database, models, dashboard | Notebook sections 3–9, `app.py` | Tested on part of the data before the full run; several bugs found (cases B–E). |
+| 5 | 2026-12-20 | Check the report and make the presentation slides | Fixed report text, `presentation/rating_ladder.pptx` | We asked to check every number in the report against the notebook output; some sentences were made more exact (blitz only, games between equal players). The screenshots for the slides showed a bug in the dashboard (case G). |
 
 ## Cases where the AI was wrong
 
@@ -23,7 +24,7 @@ snowball sampling through opponents.
 **B. Rating in the API is the rating after the game.**
 The first plan used the rating from the game JSON as a feature. A check on real games showed that this
 is the rating *after* the game (the change matched the result in 276 of 285 games). Using it gives
-74 % accuracy instead of 52 % — pure data leakage. We rebuild the rating before the game (notebook 3.2)
+72–78 % accuracy instead of 51–52 % — pure data leakage. We rebuild the rating before the game (notebook 3.2)
 and show both numbers in section 6.3.
 
 **C. Wrong opening names.**
@@ -44,3 +45,9 @@ The notebook crashed in the first test run; fixed by reading the numbers as deci
 **F. Games outside the study period.**
 The November archive contained some games that ended on 1 December (time zones). They were silently
 dropped from the test set. We added an explicit filter for the study period in cleaning.
+
+**G. Unreadable chart in the dashboard.**
+The Opening explorer tab drew all opening families (about 50 bars) in a chart of fixed height, so
+the opening names were printed on top of each other. The AI did not notice it in the headless tests
+(they check for errors, not for how the page looks); we saw it on a screenshot of the tab. Fixed by
+making horizontal charts taller when they have more bars (`BAR_ROW_HEIGHT` in `app.py`).

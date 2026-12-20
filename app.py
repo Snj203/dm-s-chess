@@ -31,6 +31,7 @@ TIME_CLASSES = ["bullet", "blitz", "rapid"]
 STYLE_FEATURES = ["win_rate", "draw_rate", "wins_by_mate", "losses_on_time", "losses_by_resign",
                   "avg_moves", "e4_share"]
 DRAW_CODES = ["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"]
+BAR_ROW_HEIGHT = 0.22  # inches per bar in horizontal charts
 
 # Common time controls on chess.com: label -> (time class, base seconds, increment seconds)
 TIME_CONTROLS = {
@@ -69,7 +70,11 @@ def rating_group(rating):
 
 def bar_figure(data, title, ylabel="", stacked=False, horizontal=False):
     """Make a simple pandas bar chart and return the matplotlib figure."""
-    fig, ax = plt.subplots(figsize=(8, 3.5))
+    height = 3.5
+    if horizontal:
+        # one row per bar: a fixed height makes long label lists overlap
+        height = max(height, BAR_ROW_HEIGHT * len(data))
+    fig, ax = plt.subplots(figsize=(8, height))
     kind = "barh" if horizontal else "bar"
     data.plot(kind=kind, stacked=stacked, ax=ax)
     ax.set_title(title)
