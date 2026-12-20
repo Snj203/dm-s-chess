@@ -1,0 +1,12 @@
+# Exact versions used for the project (tested with Python 3.14).
+# scikit-learn must be the same version as the one that saved models/outcome_model.joblib.
+pandas==3.1.2
+numpy==2.5.5
+requests==2.34.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+seaborn==0.13.2
+joblib==1.6.0
+streamlit==1.68.0
+jupyter==1.1.1
+ipykernel==7.4.0

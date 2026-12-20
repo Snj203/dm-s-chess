@@ -1,0 +1,11 @@
+# Python environment (created on each computer, see z/05_transfer.md)
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Cached raw data from the API: 2.2 GB, share as a separate archive
+data/raw/
+
+# Large generated files (the notebook creates them)
+data/chess.db
+models/
