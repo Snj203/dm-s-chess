@@ -63,7 +63,9 @@ tar -a -c -f rating-ladder.zip --exclude=final-project/.venv final-project
 ## GitHub (если нужна ссылка для сдачи)
 - В проекте есть `.gitignore`: он не даёт загрузить `.venv/` и `data/raw/` (2,2 ГБ — GitHub не примет).
   `data/chess.db` (84 МБ) и `models/` (28 МБ) GitHub примет, лимит 100 МБ на файл, но лучше их тоже не грузить.
-- В README добавить ссылку на архив `data/raw` (Google Drive) и строку: «распакуйте в `data/raw/` перед запуском».
+- ✅ Сделано: в README (раздел «Quick start from the archives») есть ссылки на Google Drive на `raw.rar`, `chess.rar`
+  и `models.rar` и таблица, куда их распаковать. `.rar` в `.gitignore`, в репозиторий они не попадут.
+  Доступ к файлам на Drive должен быть «все, у кого есть ссылка».
 - Ноутбук **с выполненными ячейками** на GitHub отображается вместе с графиками — проверяющий увидит результаты без запуска.
 
 ## Чек-лист после переноса

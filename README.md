@@ -14,7 +14,7 @@ and use data mining to answer two questions:
 |---|---|---|
 | [chess.com Published-Data API](https://www.chess.com/news/view/published-data-api) | JSON (with PGN text inside) | 600 players (100 per rating group) and all their games, Sep–Nov 2026 |
 | [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0 license) | TSV | 3 865 named opening lines (ECO code, name, moves) |
-
+ 
 The two sources are joined by the **moves**: each game gets the longest opening line it starts with.
 
 ## Project structure
@@ -64,15 +64,15 @@ The API allows only one request at a time, so this takes **about 1 hour**.
 Every answer is saved in `data/raw/`, so all later runs read from disk and take only a few minutes.
 If `data/raw/` is copied from another computer, the notebook does not download anything.
 
-**Quick start from the archives** (no download, no waiting): if you have the archives
-`raw.rar`, `chess.rar` and `models.rar`, unpack them so that you get `data/raw/`, `data/chess.db`
-and `models/outcome_model.joblib`:
+**Quick start from the archives** (no download, no waiting): the data and the model are too big for
+the repository, so they are shared as archives on Google Drive. Download them and unpack them so that
+you get `data/raw/`, `data/chess.db` and `models/outcome_model.joblib`:
 
-| Archive | Unpack into | You get |
-|---|---|---|
-| `raw.rar` | `data/` | `data/raw/` (API answers and opening TSV files) |
-| `chess.rar` | `data/` | `data/chess.db` |
-| `models.rar` | the project folder | `models/outcome_model.joblib` |
+| Archive | Size | Unpack into | You get |
+|---|---|---|---|
+| [raw.rar](https://drive.google.com/file/d/1a0dNqhtM4q25lHQtHOa8-337JIoIgyZ_/view?usp=sharing) | 430 MB | `data/` | `data/raw/` (API answers and opening TSV files) |
+| [chess.rar](https://drive.google.com/file/d/1nIdLU70HJCzTj2XV_ONB3wy4Y3tACqLa/view?usp=sharing) | 23 MB | `data/` | `data/chess.db` |
+| [models.rar](https://drive.google.com/file/d/1guxrifgpso_wkbe6bScJY3U3F3N34mk7/view?usp=sharing) | 5 MB | the project folder | `models/outcome_model.joblib` |
 
 With `data/chess.db` and `models/` in place, step 3 (`streamlit run app.py`) works right away.
 With `data/raw/` in place, step 2 runs in about 10 minutes.
@@ -115,7 +115,7 @@ error of the estimated opponent rating, the same game in train and test, time or
 
 ## Team
 
-- **Member 1 — Goal 1:** game data (JSON/PGN), cleaning, rating rebuild, classification, leakage checks, *Predict* tab.
-- **Member 2 — Goal 2:** sampling by rating group, openings source, EDA, clustering, openings analysis,
+- **Minbaev S. — Goal 1:** game data (JSON/PGN), cleaning, rating rebuild, classification, leakage checks, *Predict* tab.
+- **Menishov M. — Goal 2:** sampling by rating group, openings source, EDA, clustering, openings analysis,
   *Overview / Player style / Opening explorer* tabs.
 - **Both:** database design, SQL queries, report.
